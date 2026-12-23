@@ -11,21 +11,16 @@
 
   /* ---------- Skill data (rendered from JS to keep markup DRY) ---------- */
   const SKILLS = [
-    { name: 'C++', level: 'Actively building', icon: 'M12 2 21 7v10l-9 5-9-5V7l9-5Z M8 12h8 M12 8v8' },
-    { name: 'Python', level: 'Intermediate', icon: 'M9 3h6a3 3 0 0 1 3 3v3H9v1h9a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3h-2v-3a3 3 0 0 0-3-3H9a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm.5 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z M6 12v3a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3v0a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-3h6v-1H3a3 3 0 0 1-3-3v-3a3 3 0 0 1 3-3h2v3Z' },
-    { name: 'C', level: 'Coursework', icon: 'M12 2 21 7v10l-9 5-9-5V7l9-5Z M15 9a4 4 0 1 0 0 6' },
-    { name: 'Java', level: 'Familiar', icon: 'M7 9h10v6a5 5 0 0 1-10 0V9Z M17 11h2a2 2 0 0 1 0 4h-2 M8 3c4 1-1 3 3 5' },
-    { name: 'OOP & DSA', level: 'Current focus', icon: 'M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6Zm10 0h6v6h-6v-6Z' },
-    { name: 'Algorithms', level: 'Actively learning', icon: 'M3 12h4l3-9 4 18 3-9h4' },
-    { name: 'Machine Learning', level: 'Project experience', icon: 'M12 2a4 4 0 0 1 4 4c0 1-.4 1.9-1 2.6.6.7 1 1.6 1 2.6a4 4 0 0 1-1 2.6c.6.7 1 1.6 1 2.6a4 4 0 0 1-8 0c0-1 .4-1.9 1-2.6a3.98 3.98 0 0 1-1-2.6c0-1 .4-1.9 1-2.6A3.98 3.98 0 0 1 8 6a4 4 0 0 1 4-4Z M12 22v-4' },
+    { name: 'C++', level: 'Current focus', icon: 'M12 2 21 7v10l-9 5-9-5V7l9-5Z M8 12h8 M12 8v8' },
+    { name: 'Data Structures & Algorithms', level: 'Actively practicing', icon: 'M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6Zm10 0h6v6h-6v-6Z' },
+    { name: 'Python', level: 'Project experience', icon: 'M9 3h6a3 3 0 0 1 3 3v3H9v1h9a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3h-2v-3a3 3 0 0 0-3-3H9a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z' },
+    { name: 'Java', level: 'Learning', icon: 'M7 9h10v6a5 5 0 0 1-10 0V9Z M17 11h2a2 2 0 0 1 0 4h-2 M8 3c4 1-1 3 3 5' },
+    { name: 'Machine Learning', level: 'Applied in projects', icon: 'M12 2a4 4 0 0 1 4 4c0 1-.4 1.9-1 2.6.6.7 1 1.6 1 2.6a4 4 0 0 1-1 2.6c.6.7 1 1.6 1 2.6a4 4 0 0 1-8 0c0-1 .4-1.9 1-2.6a3.98 3.98 0 0 1-1-2.6c0-1 .4-1.9 1-2.6A3.98 3.98 0 0 1 8 6a4 4 0 0 1 4-4Z M12 22v-4' },
     { name: 'Computer Vision', level: 'Applied in projects', icon: 'M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z' },
-    { name: 'OpenCV / MediaPipe', level: 'Applied in projects', icon: 'M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8 M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z' },
-    { name: 'Scikit-learn', level: 'Project experience', icon: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM8 14l3-4 2 2 3-5' },
-    { name: 'Streamlit', level: 'Used in apps', icon: 'M4 19V5M4 19h16M8 15v-4M12 15V7M16 15V3' },
-    { name: 'HTML / CSS / JS', level: 'Built this portfolio', icon: 'm8 5-5 7 5 7 M16 5l5 7-5 7 M14 3l-4 18' },
-    { name: 'Git & GitHub', level: 'Regular workflow', icon: 'M12 2 2 12l10 10 10-10L12 2Zm0 4.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm-3 3.5 1.5 1.5M15 10l-1.5 1.5M12 12.5V16a1.5 1.5 0 1 0 3 0' },
-    { name: 'SQL', level: 'Familiar', icon: 'M4 5c0-1.66 3.58-3 8-3s8 1.34 8 3-3.58 3-8 3-8-1.34-8-3Zm0 0v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5 M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3' }
-  ];
+    { name: 'Git & GitHub', level: 'Open-source contribution', icon: 'M12 2 2 12l10 10 10-10L12 2Zm0 4.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm-3 3.5 1.5 1.5M15 10l-1.5 1.5M12 12.5V16a1.5 1.5 0 1 0 3 0' },
+    { name: 'SQL', level: 'Learning', icon: 'M4 5c0-1.66 3.58-3 8-3s8 1.34 8 3-3.58 3-8 3-8-1.34-8-3Zm0 0v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5 M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3' },
+    { name: 'HTML / CSS / JavaScript', level: 'Built this portfolio', icon: 'm8 5-5 7 5 7 M16 5l5 7-5 7 M14 3l-4 18' }
+  ];;
 
   function renderSkills() {
     const grid = document.querySelector('.skills__grid');
@@ -55,19 +50,6 @@
   }
 
   /* ---------- Loader ---------- */
-  function initLoader() {
-    const loader = document.getElementById('loader');
-    if (!loader) return;
-
-    const hide = () => loader.classList.add('is-hidden');
-    if (document.readyState === 'complete') {
-      setTimeout(hide, 400);
-    } else {
-      window.addEventListener('load', () => setTimeout(hide, 400));
-      // safety fallback in case load event is delayed by slow assets
-      setTimeout(hide, 2200);
-    }
-  }
 
   /* ---------- Sticky nav + active link + progress bar ---------- */
   function initNav() {
@@ -134,7 +116,7 @@
     const el = document.getElementById('typewriter');
     if (!el) return;
 
-    const words = ['C++ & DSA learner', 'AI/ML project builder', 'Computer Vision explorer', 'Python developer', 'Future software engineer'];
+    const words = ['C++ & DSA learner', 'Open-source contributor', 'AI/ML project builder', 'Computer Vision explorer', 'Python project builder'];
 
     if (prefersReducedMotion) {
       el.textContent = words[0];
@@ -197,38 +179,6 @@
   }
 
   /* ---------- Animated counters ---------- */
-  function initCounters() {
-    const counters = document.querySelectorAll('.achievement__num');
-    if (!counters.length) return;
-
-    function animateCounter(el) {
-      const target = parseInt(el.dataset.count, 10) || 0;
-      if (prefersReducedMotion) { el.textContent = target; return; }
-
-      const duration = 1400;
-      const start = performance.now();
-
-      function frame(now) {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
-        el.textContent = Math.round(eased * target);
-        if (progress < 1) requestAnimationFrame(frame);
-        else el.textContent = target;
-      }
-      requestAnimationFrame(frame);
-    }
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          animateCounter(entry.target);
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.5 });
-
-    counters.forEach(c => io.observe(c));
-  }
 
   /* ---------- Timeline fill on scroll ---------- */
   function initTimelineFill() {
@@ -251,26 +201,6 @@
   }
 
   /* ---------- Cursor glow (desktop, hover-capable only) ---------- */
-  function initCursorGlow() {
-    const glow = document.getElementById('cursorGlow');
-    if (!glow || !window.matchMedia('(hover: hover)').matches || prefersReducedMotion) return;
-
-    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
-    let curX = mouseX, curY = mouseY;
-
-    window.addEventListener('mousemove', e => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    });
-
-    function raf() {
-      curX += (mouseX - curX) * 0.12;
-      curY += (mouseY - curY) * 0.12;
-      glow.style.transform = `translate(${curX}px, ${curY}px) translate(-50%, -50%)`;
-      requestAnimationFrame(raf);
-    }
-    raf();
-  }
 
   /* ---------- Back to top ---------- */
   function initToTop() {
@@ -298,15 +228,12 @@
 
   /* ---------- Init ---------- */
   document.addEventListener('DOMContentLoaded', () => {
-    initLoader();
     renderSkills();
     initNav();
     initMobileMenu();
     initTypewriter();
     observeReveals();
-    initCounters();
     initTimelineFill();
-    initCursorGlow();
     initToTop();
     initSmoothAnchors();
   });
