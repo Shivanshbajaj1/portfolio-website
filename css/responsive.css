@@ -26,10 +26,7 @@
   .projects__grid { grid-template-columns: repeat(2, 1fr); }
   .project-card--featured { grid-column: span 2; }
 
-  .achievements__grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-2xl) var(--space-lg); }
 
-  .github__grid { grid-template-columns: 1fr; }
-  .github__card--streak { grid-column: auto; }
 
   .contact__grid { grid-template-columns: repeat(2, 1fr); }
 
@@ -57,7 +54,6 @@
   .project-card--featured .project-card__body h3 { font-size: var(--fs-2xl); }
 
   .achievements__grid { grid-template-columns: repeat(2, 1fr); }
-  .achievement__num { font-size: var(--fs-6xl); }
 
   .contact__grid { grid-template-columns: 1fr 1fr; }
 
