@@ -90,7 +90,7 @@ section .section-heading--center::after { margin-left: auto; margin-right: auto;
   line-height: 1.75;
 }
 .about__badge-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 1.45rem; }
-.focus-badge {
+.focus-badge, .skills__marquee-track span {
   display: inline-flex; align-items: center; gap: 7px;
   padding: 8px 12px; border-radius: 999px;
   font: 600 11px var(--font-mono); letter-spacing: .015em;
@@ -114,6 +114,17 @@ section .section-heading--center::after { margin-left: auto; margin-right: auto;
   background: var(--gradient-accent); opacity: .65;
 }
 .about__card-icon { background: linear-gradient(135deg, rgba(139,92,246,.2), rgba(34,211,238,.09)); color: var(--secondary); }
+.skills__marquee {
+  overflow: hidden; border-block: 1px solid rgba(167,139,250,.15);
+  padding: 13px 0; margin: 0 0 2.1rem;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.skills__marquee-track {
+  display: flex; width: max-content; gap: 10px; animation: portfolioMarquee 32s linear infinite;
+}
+.skills__marquee:hover .skills__marquee-track { animation-play-state: paused; }
+.skills__marquee-track span { color: #D7E5FF; border-color: rgba(34,211,238,.2); background: rgba(13,17,36,.86); white-space: nowrap; }
+@keyframes portfolioMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .skill-card {
   background: linear-gradient(145deg, rgba(25,30,58,.74), rgba(11,14,30,.86));
   border-color: rgba(167,139,250,.2);
@@ -156,6 +167,14 @@ section .section-heading--center::after { margin-left: auto; margin-right: auto;
   color: #A5F3FC; border: 1px solid rgba(34,211,238,.16);
   background: rgba(34,211,238,.07);
 }
+.achievements__grid { gap: 1rem; }
+.achievement {
+  padding: 1.4rem .85rem; border-radius: 18px;
+  background: linear-gradient(145deg, rgba(23,28,55,.76), rgba(9,12,26,.8));
+  border: 1px solid rgba(167,139,250,.18);
+}
+.achievement__num { font-size: clamp(2.6rem, 5.5vw, 4.6rem); }
+.achievement__label { line-height: 1.6; }
 .metrics-note { text-align: center; color: var(--text-faint); font-size: .78rem; margin: 1.4rem auto 0; max-width: 700px; line-height: 1.6; }
 .github__action-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0 1.5rem; }
 .github-action-card {
@@ -185,12 +204,14 @@ section .section-heading--center::after { margin-left: auto; margin-right: auto;
   .section-intro { margin-top: -1.25rem; }
 }
 @media (max-width: 420px) {
+  .skills__marquee-track { animation-duration: 40s; }
   .about__badge-row { gap: 6px; }
   .focus-badge { font-size: 9px; padding: 7px 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn--primary, .hero__portrait-ring { animation: none !important; }
+  .skills__marquee-track, .btn--primary, .hero__portrait-ring { animation: none !important; }
+  .skills__marquee { mask-image: none; }
   .github-action-card, .project-card, .glass-card { transition: none !important; }
 }
 

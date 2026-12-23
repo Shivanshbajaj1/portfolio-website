@@ -2,6 +2,11 @@
    KEYFRAMES
    ============================================ */
 
+@keyframes loaderSpin {
+  0%   { stroke-dashoffset: 176; transform: rotate(0deg); }
+  50%  { stroke-dashoffset: 44; transform: rotate(180deg); }
+  100% { stroke-dashoffset: 176; transform: rotate(360deg); }
+}
 
 @keyframes gradientShift {
   0%, 100% { background-position: 0% 50%; }
@@ -89,7 +94,7 @@
     transform: none;
     transition: none;
   }
-  .bg__blob, .hero__portrait-ring, .hero__orbit, .hero__chip {
+  .bg__blob, .hero__portrait-ring, .hero__orbit, .hero__chip, .loader__ring {
     animation: none !important;
   }
 }

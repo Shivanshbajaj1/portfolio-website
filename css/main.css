@@ -122,17 +122,65 @@ section {
   animation: drift3 30s ease-in-out infinite;
 }
 
+#particles {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+}
 
+.cursor-glow {
+  position: fixed;
+  top: 0; left: 0;
+  width: 420px; height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--primary-rgb), 0.08) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+  transition: opacity 0.3s;
+}
 
+@media (hover: none) {
+  .cursor-glow { display: none; }
+}
 
 /* ============================================
    LOADER
    ============================================ */
 
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  transition: opacity 0.6s var(--ease-out), visibility 0.6s;
+}
 
+.loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
 
+.loader__mark { position: relative; }
 
+.loader__ring {
+  animation: loaderSpin 1.4s var(--ease-in-out) infinite;
+  transform-origin: center;
+}
 
+.loader__text {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+}
 
 /* ============================================
    SCROLL PROGRESS
@@ -950,17 +998,61 @@ section {
    ACHIEVEMENTS
    ============================================ */
 
+.achievements { padding: var(--space-2xl) 0; }
 
+.achievements__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+  text-align: center;
+}
 
+.achievement__num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--fs-9xl);
+  font-weight: 700;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1;
+  margin-bottom: var(--space-2xs);
+}
 
+.achievement__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
 
 /* ============================================
    GITHUB
    ============================================ */
 
+.github__grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: var(--space-md);
+}
 
+.github__card {
+  padding: var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
+.github__card img {
+  width: 100%;
+  border-radius: var(--radius-sm);
+}
 
+.github__card--streak {
+  grid-column: 1 / -1;
+}
 
 /* ============================================
    CONTACT
